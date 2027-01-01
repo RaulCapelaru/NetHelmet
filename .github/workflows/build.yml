@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tests
+        run: cargo test --release --locked
+      - name: Tests on the real firewall
+        run: cargo test --release --locked -- --ignored --test-threads 1
+      - name: Build
+        run: cargo build --release --locked
