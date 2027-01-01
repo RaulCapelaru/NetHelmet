@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.1
+- Starts on a clean Windows, without the Visual C++ runtime
+
 ## v1.0.0
 First public version.
 
